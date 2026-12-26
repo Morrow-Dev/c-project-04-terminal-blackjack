@@ -1,6 +1,12 @@
 #include <stdio.h>
+#include <time.h>
+#include <stdlib.h>
+#include "Game/game.h"
+#include "Menus/startmenu.h"
 
 int main(void) {
-    printf("Hello, World!\n");
+srand((unsigned int)time(NULL));
+
+    startMenu();
     return 0;
 }
