@@ -19,6 +19,16 @@ typedef enum {
     SURRENDERED,
 } Status;
 
+typedef enum {
+    BETTING,
+    DEALING,
+    PLAYER_TURN,
+    DEALER_TURN,
+    PAYOUT,
+    ROUND_END,
+    GAME_OVER
+}GameState;
+
 typedef struct{
     Card cards[11];
     Status status;
@@ -40,5 +50,6 @@ typedef struct{
 void playGame(int playerNumber);
 void initializePlayers(Player player[], int playerNumber);
 void printPlayers(const Player player[], int playerNumber);
+void dealInitialCards(Player player[], const int playerNumber, Hand *dealer, const Card deck[], int *deckIndex);
 
 #endif // GAME_H

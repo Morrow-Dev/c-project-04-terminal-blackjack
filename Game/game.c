@@ -14,12 +14,13 @@ static const char *const npcName[] = {
 };
 
 
-void initializeHands(Hand *hand){
+void initializeHand(Hand *hand){
     hand -> cardCount = 0;
     hand -> currentBet = 0;
     hand -> status = ACTIVE;
     
 }
+
 // Initalize all the players.
 void initializePlayers(Player player[], int playerNumber){
     // Step 1: Initialize player character.
@@ -39,7 +40,7 @@ void initializePlayers(Player player[], int playerNumber){
         player[j].losses = 0;
         player[j].pushes = 0;
 
-        initializeHands(&player[j].hand[0]);
+        initializeHand(&player[j].hand[0]);
         
     }
     
@@ -57,23 +58,46 @@ void printPlayers(const Player player[], const int playerNumber){
     
 }
 
+/* This function needs to be able to deal cards any time it's called, the deck index is going to tell the function
+ * where it currently is in the deck. It also helps to let the function know if the deck has been exhausted.
+ * So it has to check the deck index, return false if it's 52. 
+ * Then it has to put a card into the hand passed to it.*/
+ 
+bool dealCard(Hand *hand, const Card deck[], int *deckIndex){
+
+    if(hand -> cardCount < 11 && *deckIndex < 52){
+    hand -> cards[hand -> cardCount] =  deck[*deckIndex];
+    (*deckIndex)++;
+    hand -> cardCount++;
+    return true;
+    } else return false;
+}
+
+// How it'll be called: dealInitialCards(player, playerNumber, &dealer, deck, &deckIndex)
+void dealInitialCards(Player player[], const int playerNumber, Hand *dealer, const Card deck[], int *deckIndex){
+    
+    for(int i = 0; i < 2; i++){
+        
+        for(int j = 0; j < playerNumber; j++){
+            
+        }
+        
+    }
+    
+    
+}
 
 // Main Game State.
 void playGame(int playerNumber){
     Card deck[52]; // Initialize the deck of 52 cards.
     Player player[playerNumber];
-    Player dealer;
+    Hand dealer;
+    int deckIndex = 0;
     
-    // In order to create the deck, we'll call our deck initialization function.
+    initializeHand(&dealer);
     initializeDeck(deck);
     shuffleDeck(deck);
-    printf("There are %d players\n", playerNumber);
     initializePlayers(player, playerNumber);
-    printPlayers(player, playerNumber);
+    
 
-    //Printing all possible characters just to make sure everything works.
-
-    
-    
-    
 }
