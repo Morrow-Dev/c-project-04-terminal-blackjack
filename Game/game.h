@@ -4,6 +4,13 @@
 #include <stdbool.h>
 
 typedef enum {
+    WILLIAM = 0,
+    NATHAN,
+    SVETLOV,
+    BUCKNER
+}Npcs;
+
+typedef enum {
     ACTIVE = 1,
     STANDING,
     BUSTED,
@@ -14,6 +21,7 @@ typedef enum {
 
 typedef struct{
     Card cards[11];
+    Status status;
     int cardCount;
     int currentBet;
 } Hand;
@@ -21,14 +29,16 @@ typedef struct{
 typedef struct{
     char name[20];
     int chips;
-    Hand hands[2];
+    Hand hand[2];
     int activeHands;
-    Status status;
     int wins;
     int losses;
-    int Pushes;  
+    int pushes;  
 } Player;
 
+
 void playGame(int playerNumber);
+void initializePlayers(Player player[], int playerNumber);
+void printPlayers(const Player player[], int playerNumber);
 
 #endif // GAME_H
