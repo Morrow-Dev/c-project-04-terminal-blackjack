@@ -9,28 +9,7 @@
 // I have 52 cards, 1-13 or Ace-King
 // And I have 4 suits, so 4 sets of 13 cards.
 
-static const char *const suitNames[] = {
-    [HEARTS] = "Hearts",
-    [DIAMONDS] = "Diamonds",
-    [SPADES] = "Spades",
-    [CLUBS] = "Clubs"
-};
 
-static const char *const rankNames[] = {
-    [ACE] = "Ace",
-    [TWO] = "Two",
-    [THREE] = "Three",
-    [FOUR] = "Four",
-    [FIVE] = "Five",
-    [SIX]= "Six",
-    [SEVEN] = "Seven",
-    [EIGHT] = "Eight",
-    [NINE] = "Nine",
-    [TEN] = "Ten",
-    [JACK] = "Jack",
-    [QUEEN] = "Queen",
-    [KING] = "King"
-};
 
 void initializeDeck(Card deck[]){
     // This is our outer loop for suits, then we'll do an inner loop for rank.

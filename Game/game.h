@@ -51,5 +51,15 @@ void playGame(int playerNumber);
 void initializePlayers(Player player[], int playerNumber);
 void printPlayers(const Player player[], int playerNumber);
 void dealInitialCards(Player player[], const int playerNumber, Hand *dealer, const Card deck[], int *deckIndex);
+void printHand(const Hand *hand, bool hideSecondCard);
+
+//Print's entire table's status.
+/* Print's dealer cards,
+ * Player Name
+ * Player chips and bet
+ * Player cards
+ * and total for all players.*/
+ 
+void printTable(const Player player[], playerNumber);
 
 #endif // GAME_H

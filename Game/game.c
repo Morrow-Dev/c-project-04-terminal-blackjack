@@ -74,30 +74,59 @@ bool dealCard(Hand *hand, const Card deck[], int *deckIndex){
 }
 
 // How it'll be called: dealInitialCards(player, playerNumber, &dealer, deck, &deckIndex)
+// So a player will be passed in, the playerNumber, ALSO the dealer hand, then we get the deck and the deck index.
 void dealInitialCards(Player player[], const int playerNumber, Hand *dealer, const Card deck[], int *deckIndex){
     
     for(int i = 0; i < 2; i++){
-        
         for(int j = 0; j < playerNumber; j++){
-            
+            dealCard(&player[j].hand[0], deck, deckIndex);
         }
+                dealCard(dealer, deck, deckIndex);
         
     }
-    
-    
+}
+
+void printHand(const Hand *hand, bool hideSecondCard){
+
+for(int i = 0; i < hand->cardCount; i++){
+    if(hideSecondCard == true && i  == 1){
+        printf("Card %d is hidden\n", i + 1);
+        
+    } else
+        printf("Card %d: %s of %s\n", i+1, rankNames[hand->cards[i].rank], suitNames[hand->cards[i].suit]);
+        
+    }
 }
 
 // Main Game State.
 void playGame(int playerNumber){
+     // 1. Session initialization
     Card deck[52]; // Initialize the deck of 52 cards.
     Player player[playerNumber];
     Hand dealer;
     int deckIndex = 0;
-    
-    initializeHand(&dealer);
+    bool hideSecondCard = true;
+    bool playing = true;
+    bool  gameover = false;
     initializeDeck(deck);
     shuffleDeck(deck);
+    initializeHand(&dealer);
     initializePlayers(player, playerNumber);
-    
+    dealInitialCards(player, playerNumber, &dealer, deck, &deckIndex);
+
+    // 2. Round loop
+    while(playing == true && gameover == false){
+        // Reset hands: Reset all players hands
+        // Collect bets
+        // Deal initial cards
+        // Display table
+        // Check for blackjack
+        // Process player turns
+        // Process dealer turn
+        // Determine winners
+        // Update statistics and chips
+    }
+
+    // 3. Display final results
 
 }
